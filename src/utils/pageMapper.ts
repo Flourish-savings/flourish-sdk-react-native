@@ -1,6 +1,7 @@
 export type PageName =
   | 'onboarding'
   | 'pendingRewards'
+  | 'dailyRewards'
   | 'welcomeMission'
   | 'home'
   | 'help'
@@ -23,6 +24,7 @@ export type PageName =
 export const PAGE_MAPPER: Record<PageName, string> = {
   onboarding: 'ONBOARDING',
   pendingRewards: 'PENDING_REWARDS',
+  dailyRewards: 'DAILY_REWARDS',
   welcomeMission: 'WELCOME_MISSION',
   home: 'HOME',
   help: 'HELP',

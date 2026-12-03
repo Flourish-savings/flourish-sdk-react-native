@@ -13,9 +13,8 @@ describe('mapPageName', () => {
     expect(mapPageName()).toBeUndefined();
   });
 
-  it('omits the redirect for a legacy Daily Rewards request', () => {
-    // @ts-expect-error Legacy callers can bypass the public page type.
-    const legacyPageName: PageName = 'dailyRewards';
-    expect(mapPageName(legacyPageName)).toBeUndefined();
+  it('maps Daily Rewards for clients that support it', () => {
+    const pageName: PageName = 'dailyRewards';
+    expect(mapPageName(pageName)).toBe('DAILY_REWARDS');
   });
 });

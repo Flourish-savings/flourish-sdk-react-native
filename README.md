@@ -117,6 +117,8 @@ ___
 
 Use the `pageName` parameter to choose a destination within Flourish. The user reaches the requested page after completing any required session screens.
 
+Page availability depends on your client's implementation. Confirm the required features with Flourish when scoping an integration.
+
 #### Using pageName in the initialize function:
 
 Pass `pageName` as the eighth argument, after the optional webview options and authentication callback.
@@ -154,6 +156,7 @@ const YourScreen = () => {
 |-----------|-------------|
 | `onboarding` | User onboarding flow |
 | `pendingRewards` | Pending rewards page |
+| `dailyRewards` | Daily rewards page |
 | `welcomeMission` | Welcome mission page |
 | `home` | Home page |
 | `help` | Help and support page |
