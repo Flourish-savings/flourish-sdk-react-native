@@ -115,22 +115,28 @@ const YourScreen = () => {
 ### 3 - Direct Page Navigation
 ___
 
-You can navigate directly to specific pages within the Flourish platform by using the `pageName` parameter. This feature allows you to open the SDK already positioned on a particular screen, improving user experience and reducing navigation steps.
+Use the `pageName` parameter to choose a destination within Flourish. The user reaches the requested page after completing any required session screens.
+
+Page availability depends on your client's implementation. Confirm the required features with Flourish when scoping an integration.
 
 #### Using pageName in the initialize function:
+
+Pass `pageName` as the eighth argument, after the optional webview options and authentication callback.
 
 ```javascript
 import { initialize } from 'flourish-sdk-react-native';
 
 const initializeWithPage = async () => {
-  await initialize({
-    uuid: 'YOUR_PARTNER_ID',
-    secret: 'YOUR_SECRET',
-    environment: 'staging',
-    language: 'en',
-    customerCode: 'YOUR_CUSTOMER_CODE',
-    pageName: 'dailyRewards' // Opens directly to daily rewards page
-  });
+  await initialize(
+    'YOUR_PARTNER_ID',
+    'YOUR_SECRET',
+    'en',
+    'staging',
+    'YOUR_CUSTOMER_CODE',
+    undefined,
+    undefined,
+    'missions'
+  );
 };
 ```
 
@@ -140,7 +146,7 @@ const initializeWithPage = async () => {
 import Flourish from 'flourish-sdk-react-native';
 
 const YourScreen = () => {
-  return <Flourish pageName="missions" />; // Opens directly to missions page
+  return <Flourish pageName="missions" />;
 };
 ```
 
